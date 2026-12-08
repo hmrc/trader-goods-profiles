@@ -18,44 +18,40 @@ package uk.gov.hmrc.tradergoodsprofiles.models.responses
 
 import play.api.libs.json.*
 
-sealed trait ReviewReason {
-  val value: String
-  val description: String
+enum ReviewReason(val value: String, val description: String) {
+  case Commodity
+      extends ReviewReason(
+        "commodity",
+        "The commodity code has expired. You'll need to change the commodity code and categorise the goods."
+      )
+  case Inadequate
+      extends ReviewReason(
+        "inadequate",
+        "HMRC have reviewed this record. The goods description does not have enough detail. If you want to use this record on an IMMI, you'll need to amend the goods description"
+      )
+  case Unclear
+      extends ReviewReason(
+        "unclear",
+        "HMRC have reviewed the record. The goods description is unclear. If you want to use this record on an IMMI, you'll need to amend the goods description."
+      )
+  case Measure
+      extends ReviewReason(
+        "measure",
+        "The commodity code or restrictions have changed. You'll need to categorise the record."
+      )
+  case Mismatch
+      extends ReviewReason(
+        "mismatch",
+        "HMRC have reviewed this record. The commodity code and goods description do not match. If you want to use this record on an IMMI, you'll need to amend the commodity code and the goods description."
+      )
+  case Country
+      extends ReviewReason(
+        "country",
+        "The country of origin is not valid. You'll need to change the country of origin and categorise the record."
+      )
 }
 
 object ReviewReason {
-  val values: Seq[ReviewReason] = Seq(Commodity, Inadequate, Unclear, Measure, Mismatch, Country)
-
-  case object Mismatch extends ReviewReason {
-    val value: String       = "mismatch"
-    val description: String =
-      "HMRC have reviewed this record. The commodity code and goods description do not match. If you want to use this record on an IMMI, you'll need to amend the commodity code and the goods description."
-  }
-  case object Inadequate extends ReviewReason {
-    val value: String       = "inadequate"
-    val description: String =
-      "HMRC have reviewed this record. The goods description does not have enough detail. If you want to use this record on an IMMI, you'll need to amend the goods description"
-  }
-  case object Unclear extends ReviewReason {
-    val value: String       = "unclear"
-    val description: String =
-      "HMRC have reviewed the record. The goods description is unclear. If you want to use this record on an IMMI, you'll need to amend the goods description."
-  }
-  case object Commodity extends ReviewReason {
-    val value: String       = "commodity"
-    val description: String =
-      "The commodity code has expired. You'll need to change the commodity code and categorise the goods."
-  }
-  case object Measure extends ReviewReason {
-    val value: String       = "measure"
-    val description: String = "The commodity code or restrictions have changed. You'll need to categorise the record."
-  }
-
-  case object Country extends ReviewReason {
-    val value: String       = "country"
-    val description: String =
-      "The country of origin is not valid. You'll need to change the country of origin and categorise the record."
-  }
 
   def fromString(value: String): Option[ReviewReason] =
     values.find(_.value.equalsIgnoreCase(value))

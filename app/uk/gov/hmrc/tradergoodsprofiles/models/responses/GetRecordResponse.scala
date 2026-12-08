@@ -168,35 +168,36 @@ object GetRecordResponse {
       }.flatten
 
       if (errors.isEmpty) {
-        try JsSuccess(
-          new GetRecordResponse(
-            eori.get,
-            actorId.get,
-            recordId.get,
-            traderRef.get,
-            comcode.get,
-            adviceStatus.get,
-            goodsDescription.get,
-            countryOfOrigin.get,
-            category.get,
-            assessments.get,
-            supplementaryUnit.get,
-            measurementUnit.get,
-            comcodeEffectiveFromDate.get,
-            comcodeEffectiveToDate.get,
-            version.get,
-            active.get,
-            toReview.get,
-            reviewReason.get,
-            declarable.get,
-            ukimsNumber.get,
-            nirmsNumber.get,
-            niphlNumber.get,
-            locked.get,
-            createdDateTime.get,
-            updatedDateTime.get
+        try
+          JsSuccess(
+            new GetRecordResponse(
+              eori.get,
+              actorId.get,
+              recordId.get,
+              traderRef.get,
+              comcode.get,
+              adviceStatus.get,
+              goodsDescription.get,
+              countryOfOrigin.get,
+              category.get,
+              assessments.get,
+              supplementaryUnit.get,
+              measurementUnit.get,
+              comcodeEffectiveFromDate.get,
+              comcodeEffectiveToDate.get,
+              version.get,
+              active.get,
+              toReview.get,
+              reviewReason.get,
+              declarable.get,
+              ukimsNumber.get,
+              nirmsNumber.get,
+              niphlNumber.get,
+              locked.get,
+              createdDateTime.get,
+              updatedDateTime.get
+            )
           )
-        )
         catch {
           case e: IllegalArgumentException =>
             val sw = new _root_.java.io.StringWriter()
